@@ -602,6 +602,37 @@ body{background:var(--pg-bg)!important}
 #pognaliSplash.is-hidden img{transform:scale(1.025);filter:blur(2px);opacity:.9}
 @media(prefers-reduced-motion:reduce){#pognaliSplash,#pognaliSplash img{transition:none}}
 </style>
+
+<style id="pognali-discovery-home">
+.list{background:#f4f6f8}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;margin:2px 0 15px;padding:22px 19px 18px;border-radius:24px;color:#fff;background:radial-gradient(circle at 88% 18%,#46566d 0,transparent 35%),linear-gradient(135deg,#101a2b 0%,#1d2b40 58%,#253b4c 100%);box-shadow:0 12px 28px #14223826}
+.home-hero-kicker{position:relative;z-index:1;display:flex;align-items:center;gap:8px;font-size:9px;font-weight:900;letter-spacing:1.55px;color:#b9c8d8;margin-bottom:17px}
+.home-live-dot{width:7px;height:7px;border-radius:50%;background:#c9f36a;box-shadow:0 0 0 4px #c9f36a24}
+.home-hero h2{position:relative;z-index:1;margin:0 0 10px;font-size:clamp(25px,6.8vw,32px);line-height:1.06;letter-spacing:-1.1px;font-weight:900;color:#fff}
+.home-hero h2 em{font-style:normal;color:#d0f477}
+.home-hero p{position:relative;z-index:1;max-width:290px;margin:0 0 18px;color:#c3ceda;font-size:13px;line-height:1.45}
+.home-create{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:43px;padding:0 15px;border-radius:13px;background:#d0f477;color:#172131;font-size:12px;font-weight:900;box-shadow:0 5px 16px #07111c38}
+.home-create span{font-size:19px;line-height:1}
+.home-hero-orbit{position:absolute;z-index:-1;border:1px solid #ffffff13;border-radius:50%;pointer-events:none}
+.home-orbit-one{width:190px;height:190px;right:-65px;top:-75px}
+.home-orbit-two{width:130px;height:130px;right:-35px;top:-45px}
+.home-search{height:49px;display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:0 13px;border:1px solid #e3e7ed;border-radius:15px;background:#fff;box-shadow:0 4px 13px #15243a08;color:#7a8491}
+.home-search>span{font-size:24px;line-height:1}
+.home-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#202936;font-size:13px}
+.home-search input::placeholder{color:#929ba7}
+.home-search kbd{font-size:15px;color:#a1aab5}
+.home-section-label{margin:0 2px 9px;color:#303947;font-size:13px;font-weight:850}
+.home-categories{display:flex;gap:8px;overflow-x:auto;margin:0 -12px 17px;padding:1px 12px 7px;scrollbar-width:none}
+.home-categories::-webkit-scrollbar{display:none}
+.home-category{flex:none;display:flex;align-items:center;gap:6px;min-height:37px;padding:0 12px;border:1px solid #e2e6eb;border-radius:12px;background:#fff;color:#4f5967;font-size:11px;font-weight:750;white-space:nowrap;box-shadow:0 2px 7px #18283a08}
+.home-category span{font-size:15px}
+.home-category.active{border-color:#1d2b40;background:#1d2b40;color:#fff;box-shadow:0 4px 11px #1d2b4026}
+.home-filters{margin:0 -1px 10px!important;padding:0 0 4px!important}
+.home-filters .filter{background:#fff}
+.home-filters .filter.active{background:#1d2b40;border-color:#1d2b40}
+.home-empty{margin-top:8px}
+@media(min-width:420px){.home-hero{padding:25px 22px 20px}.home-hero h2{font-size:32px}}
+</style>
 </head>
 <body>
 <div id="pognaliSplash" aria-label="Погнали — загрузка приложения"><img src="/file_00000000c5a081f488c652aeb4ab4bfa.png" alt="Погнали" onerror="this.closest('#pognaliSplash')?.classList.add('is-hidden')"></div>
@@ -933,7 +964,42 @@ function toggleCalendar(){calendarOpen=!calendarOpen;if(calendarOpen){const d=se
 function moveCalendar(delta){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+delta,1);if(eventView==='list')renderList();else renderEvents()}
 function pickCalendarDate(key){selectedDate=key;calendarOpen=false;lastMapView=null;if(eventView==='list')renderList();else renderEvents()}
 function clearCalendarDate(){selectedDate=null;calendarOpen=false;if(map){const c=map.getCenter();lastMapView={lat:c.lat,lng:c.lng,zoom:map.getZoom()};mapViews[selectedFilter]=lastMapView;}lastMapView=mapViews[selectedFilter]||lastMapView;if(eventView==='list')renderList();else renderEvents()}
-let listLimit=40;function showMoreEvents(){const sc=document.getElementById('content'),top=sc?sc.scrollTop:0;listLimit+=40;renderList();if(sc)sc.scrollTop=top}function renderList(){parkMainMap();eventView='list';let all=filtered(),n=all.length;let title=selectedFilter==='Мои'?'Мои события':(selectedFilter==='Рядом'?'События рядом':(selectedCity?`События · ${esc(selectedCity)}`:'События по всему миру'));let sub=selectedDate?`На выбранную дату ${n} ${n===1?'событие':'событий'}`:(selectedFilter==='Мир'?(selectedCity?`В городе ${esc(selectedCity)} — ${n} ${n===1?'событие':'событий'}`:`Выбери город, чтобы увидеть события именно в нём · сейчас ${n}`):(n?`В выбранном радиусе/фильтре ${n} ${n===1?'событие':'событий'}`:'Пока здесь тихо — самое время что-нибудь придумать'));document.getElementById('content').innerHTML=`<div class="list"><div class="filters" style="position:static;display:flex">${renderFilters()}</div><div class="viewtoggle list-viewtoggle"><button id="mapbtn" onclick="switchView('map')">Карта</button><button id="listbtn" class="active" onclick="switchView('list')">Список</button></div>${calendarOpen?calendarHTML():''}<div class="create-hero"><div class="create-hero-kicker">ПОГНАЛИ · ЖИВАЯ ЖИЗНЬ</div><h2>Есть идея? Собери своих на сегодня</h2><p>Придумай встречу, позови людей и пусть день станет интереснее.</p><button type="button" onclick="go(&#39;create&#39;)">Создать событие <span aria-hidden="true">＋</span></button><div class="create-hero-foot">ТВОЙ ПЛАН. ТВОИ ЛЮДИ. РЕАЛЬНАЯ ЖИЗНЬ.</div></div><div class="list-intro"><div><h2>${title}</h2><p>${sub}</p></div><span class="list-intro-count">${n} ${n===1?'событие':'событий'}</span></div>${all.slice(0,listLimit).map(eventCard).join('')||'<div class="empty"><b>Пока здесь тихо.</b><br>Самое время придумать, чем заняться.</div>'}${n>listLimit?'<button class="secondary full" onclick="showMoreEvents()">Показать ещё ('+(n-listLimit)+')</button>':''}</div>`}
+let listLimit=40,homeCategory='Все',homeSearch='';
+const homeCategories=[['Все','✨'],['Спорт','🏅'],['Прогулка','🚶'],['Игры','🎮'],['Настольные игры','🎲'],['Музыка/концерт','🎵'],['Природа/поход','🥾'],['Кафе/еда','☕'],['Вечеринка','🥳']];
+function setHomeCategory(value){homeCategory=value;renderList()}
+function filterHomeEvents(value){
+  homeSearch=String(value||'').trim().toLocaleLowerCase();
+  let visible=0;
+  document.querySelectorAll('.event-card').forEach(card=>{const show=!homeSearch||card.textContent.toLocaleLowerCase().includes(homeSearch);card.style.display=show?'':'none';if(show)visible++});
+  const count=document.getElementById('homeVisibleCount');if(count)count.textContent=String(visible);
+  const empty=document.getElementById('homeNoResults');if(empty)empty.style.display=visible?'none':'block';
+}
+function showMoreEvents(){const sc=document.getElementById('content'),top=sc?sc.scrollTop:0;listLimit+=40;renderList();if(sc)sc.scrollTop=top}
+function renderList(){
+  parkMainMap();eventView='list';
+  let all=filtered().filter(e=>(homeCategory==='Все'||e.cat===homeCategory)&&(!homeSearch||[e.title,e.desc,e.cat,e.place,e.city].join(' ').toLocaleLowerCase().includes(homeSearch))),n=all.length;
+  let title=selectedFilter==='Мои'?'Мои события':(selectedFilter==='Рядом'?'События рядом':(selectedCity?`События · ${esc(selectedCity)}`:'Что происходит рядом'));
+  let sub=selectedDate?`На выбранную дату ${n} ${n===1?'событие':'событий'}`:(selectedFilter==='Мир'?(selectedCity?`В городе ${esc(selectedCity)} — ${n} ${n===1?'событие':'событий'}`:`Выбери город, чтобы увидеть события именно в нём · сейчас ${n}`):(n?`Нашли ${n} ${n===1?'вариант':'вариантов'} для тебя`:'Пока здесь тихо — самое время что-нибудь придумать'));
+  const categoryHtml=homeCategories.map(([name,icon])=>`<button class="home-category${homeCategory===name?' active':''}" onclick="setHomeCategory('${name}')"><span>${icon}</span>${name==='Музыка/концерт'?'Музыка':name==='Настольные игры'?'Настолки':name==='Природа/поход'?'Природа':name}</button>`).join('');
+  document.getElementById('content').innerHTML=`<div class="list">
+    <section class="home-hero">
+      <div class="home-hero-kicker"><span class="home-live-dot"></span> ПОГНАЛИ · ЖИВАЯ ЖИЗНЬ</div>
+      <h2>Хватит откладывать жизнь.<br><em>Пора куда-нибудь!</em></h2>
+      <p>Находи компанию, открывай новые места и создавай планы вместе.</p>
+      <button class="home-create" type="button" onclick="go('create')">Создать своё событие <span>＋</span></button>
+      <div class="home-hero-orbit home-orbit-one"></div><div class="home-hero-orbit home-orbit-two"></div>
+    </section>
+    <label class="home-search"><span>⌕</span><input id="homeSearch" type="search" value="${esc(homeSearch)}" placeholder="Что хочется сделать?" oninput="filterHomeEvents(this.value)"><kbd>⌕</kbd></label>
+    <div class="home-section-label">Выбери настроение</div>
+    <div class="home-categories">${categoryHtml}</div>
+    <div class="filters home-filters" style="position:static;display:flex">${renderFilters()}</div>
+    <div class="viewtoggle list-viewtoggle"><button id="mapbtn" onclick="switchView('map')">Карта</button><button id="listbtn" class="active" onclick="switchView('list')">Список</button></div>
+    <div class="list-intro"><div><h2>${title}</h2><p>${sub}</p></div><span class="list-intro-count"><span id="homeVisibleCount">${Math.min(n,listLimit)}</span> / ${n}</span></div>
+    ${all.slice(0,listLimit).map(eventCard).join('')||''}
+    <div class="empty home-empty" id="homeNoResults" style="display:${all.length?'none':'block'}"><b>Пока ничего не нашлось.</b><br>Попробуй другую категорию или создай событие сам.</div>
+    ${n>listLimit?'<button class="secondary full" onclick="showMoreEvents()">Показать ещё ('+(n-listLimit)+')</button>':''}
+  </div>`;
+}
 function switchView(v){if(v==='list')renderList();else renderEvents()}
 /* Карта без государственных границ и названий стран и регионов: остаются города, улицы и места. */
 function hideTerritoryLabels(targetMap){if(!targetMap)return;let style=null;try{style=targetMap.getStyle()}catch(e){}const layers=(style&&style.layers)||[];for(const l of layers){const id=String(l.id||''),sl=String(l['source-layer']||''),f=JSON.stringify(l.filter||'');const territory=sl==='boundary'||sl==='boundaries'||sl==='boundary_labels'||/(^|[_-])(boundary|boundaries|admin|country|state|province|region)([_-]|$)/i.test(id)||(sl==='place'&&/"(country|state|province|region)"/.test(f)&&!/"(city|town|village)"/.test(f));if(territory){try{targetMap.setLayoutProperty(id,'visibility','none')}catch(e){}}}}
