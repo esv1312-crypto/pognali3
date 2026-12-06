@@ -11,6 +11,7 @@ const sharp = require('sharp');
 const { verifyTelegramInitData } = require('./telegram-auth');
 const { syncTelegramProfile } = require('./telegram-profile');
 const { evaluateEventModeration, validateEventContactText } = require('./event-moderation');
+const { acquirePoolClient } = require('./pool-connection');
 
 const app = express();
 // Ids in URLs are numeric: answer 404 for anything else instead of letting PostgreSQL fail with a 500.
@@ -2208,7 +2209,8 @@ async function configureTelegramWebhook() {
 async function startEventCompletionWorker() {
   if (!pool) return;
   const completeExpiredEvents = async () => {
-    const client = await pool.connect();
+    const client = await acquirePoolClient(pool, error => console.error('Automatic event completion failed:', error.message));
+    if (!client) return;
     try {
       await client.query('BEGIN');
       const result = await client.query(
